@@ -1,0 +1,89 @@
+###
+Get http://localhost:4004/odata/v4/catalog/Employees
+
+###
+POST http://localhost:4004/odata/v4/catalog/Employees
+Content-Type: application/json
+
+{
+      "EmployeeID": "206",
+      "FirstName": "Raunak",
+      "LastName": "Boase",
+      "Department": "Finance",
+      "Salary": 68232,
+      "HireDate": null
+    }
+
+###
+POST http://localhost:4004/odata/v4/catalog-service1/businesspartner
+Content-Type: application/json
+
+{
+"NODE_KEY": "4aad1e3b-a70a-4a26-9521-5990f35hjhj51",
+"EMAIL_ADDRESS": "tatamail@gmail.com",
+"PHONE_NUMBER": "+91-8971226666",
+"FAX_NUMBER": 465354,
+"COMPANY_NAME": "TATA"
+}
+
+###
+GET http://localhost:40463/odata/v4/catalog-service1/businesspartner
+
+### 
+POST http://localhost:4004/odata/v4/catalog-service1/purchaseorder
+Content-Type: application/json
+
+{
+  "CURRENCY_CODE": "EUR",
+  "GROSS_AMOUNT": 518.2,
+  "NET_AMOUNT": 472.16,
+  "TAX_AMOUNT": 46.04,
+  "NODE_KEY": "2a76cb15-8347-44e8-b3e2-cf2d249f",
+  "PO_ID": "4000",
+  "PARTNER_GUID_NODE_KEY": "4aad1e3b-a70a-4a26-9521-5990151",
+  "LIFECYCLE_STATUS": "N",
+  "OVERALL_STATUS": "D",
+
+  "Items": [
+    {
+      "CURRENCY_CODE": "INR",
+      "GROSS_AMOUNT": 897122,
+      "NET_AMOUNT": 996.54,
+      "TAX_AMOUNT": 79.69,
+      "NODE_KEY": "2d1b056f-0eb7-4f9f-ae5f-6ca505da",
+      "PO_ITEM_POS": 20,
+      "PRODUCT_GUID_NODE_KEY": "6f6f5a27-948a-41df-ad38da215f2fa"
+    }
+  ]
+}
+
+### 
+GET http://localhost:4004/odata/v4/new-cql/readEmployees
+
+###
+POST http://localhost:4004/odata/v4/new-cql/insertEmployee HTTP/1.1
+Content-Type: application/json
+
+{
+"FirstName": "Rahul",
+"LastName": "Draviddd",
+"Department": "Finance",
+"Salary": 78788,
+"HireDate": "2024-03-03"
+}
+
+###
+DELETE http://localhost:4004/odata/v4/new-cql/deleteEmployee/cbe09606-fd1c-4cb8-8723-15ea7728191d HTTP/1.1
+
+###
+PUT http://localhost:4004/odata/v4/new-cql/updateEmployee/0b3bc2f2-2154-48a1-99d4-7a2bedc489de HTTP/1.1
+Content-Type: application/json
+
+{
+ "FirstName": "Jalota",
+}
+
+###
+
+GET http://localhost:4004/odata/v4/high-sal/getHighestSalary(Department='HR') HTTP/1.1
+
